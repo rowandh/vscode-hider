@@ -1,0 +1,59 @@
+{
+  "name": "vscode-hider",
+  "displayName": "VSCode Hider",
+  "description": "Toggle the main editor area to show only the sidebars (e.g. Explorer and Chat)",
+  "version": "0.1.0",
+  "publisher": "vscode-hider",
+  "engines": {
+    "vscode": "^1.65.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "layout",
+    "sidebar",
+    "toggle",
+    "hide",
+    "editor"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vscode-hider.toggleCodeWindow",
+        "title": "Toggle Code Window",
+        "category": "VSCode Hider"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "vscode-hider.toggleCodeWindow",
+        "key": "ctrl+alt+h",
+        "mac": "cmd+alt+h"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "vscode-hider.toggleCodeWindow",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.65.0",
+    "@vscode/vsce": "^2.22.0",
+    "typescript": "^5.3.0"
+  }
+}
